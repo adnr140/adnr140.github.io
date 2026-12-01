@@ -26,7 +26,7 @@
   --bg:#ffffff;
   --ink:#161615;
   --ink-2:#4d4d4a;
-  --mute:#8a8a85;
+  --mute:#6e6e69;
   --line:#ececea;
   --chip:#f4f4f2;
   --lav:#eef0ff;
@@ -139,15 +139,25 @@ body.landed .bar{opacity:1}
 .down i{animation:bob 2.4s var(--ease) infinite}
 .down:hover i,.cue:hover i{background:#ebebe8}
 .down svg,.cue svg{width:14px;height:14px}
-.cue{width:max-content;margin:64px auto 0}
+.cue{width:max-content;margin:52px auto 0}
 @keyframes bob{50%{transform:translateY(6px)}}
 .mark{position:relative;width:300px;height:200px;margin:0 auto 14px}
 @media (max-width:640px){.mark{width:240px;height:160px}}
 .mark .fbA{position:absolute;inset:0;display:grid;place-items:center}
 .mark.lm-on .fbA{display:none}
 h1{margin:0;font:inherit;font-weight:400}
+.hero h1{font-size:clamp(38px,5.4vw,60px);font-weight:600;letter-spacing:-.04em;line-height:1.04;text-wrap:balance}
 h1 span{display:block;color:var(--mute)}
-.hero .sub{margin:16px auto 0;max-width:40ch;color:var(--mute)}
+.hero .sub{margin:18px auto 0;max-width:38ch;font-size:clamp(16px,1.5vw,18px);line-height:1.5;color:var(--ink-2);text-wrap:balance}
+.proof{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:34px}
+.proof a{display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:999px;background:var(--chip);text-decoration:none;color:var(--ink);text-align:left;transition:background .25s var(--ease),transform .4s cubic-bezier(.22,1.4,.36,1)}
+.proof a:hover{background:#ebebe8;transform:translateY(-2px)}
+.proof img,.proof canvas{display:block;width:30px;height:30px;border-radius:8px;flex:none}
+.proof span{display:flex;flex-direction:column;font-size:12.5px;line-height:1.25;color:var(--ink-2)}
+.proof b{font-size:13px;font-weight:600;color:var(--ink)}
+@media (max-height:760px){.mark{width:220px;height:146px;margin-bottom:6px}.proof{margin-top:24px}}
+@media (max-width:640px) and (max-height:700px){.mark{width:180px;height:120px}.hero h1{font-size:34px}.ctas{margin-top:22px}.proof a{padding-block:4px}}
+@media (max-width:640px){.hero{padding-bottom:110px}.mark{margin-bottom:6px}.proof{flex-direction:column;align-items:center;gap:8px;margin-top:26px}.proof a{width:min(100%,300px)}}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin-top:30px}
 .ctas .btn{height:50px;padding:0 28px;font-size:16px;font-weight:500;letter-spacing:-.01em}
 .btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-size:14px;transition:transform .2s var(--ease),background .2s}
@@ -157,7 +167,7 @@ h1 span{display:block;color:var(--mute)}
 .btn.ghost:hover{background:#ebebe8}
 .rootme{display:inline-flex;align-items:center;gap:10px;margin-top:30px;padding:6px 14px 6px 6px;border-radius:999px;background:var(--chip);text-decoration:none;font-size:13px;color:var(--ink-2);transition:background .2s}
 .rootme:hover{background:#ebebe8}
-.rootme b{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;background:var(--ink);color:#fff;font-weight:500;font-size:12px}
+.rootme b{display:inline-flex;align-items:center;height:26px;padding:0 10px;white-space:nowrap;flex:none;border-radius:999px;background:var(--ink);color:#fff;font-weight:500;font-size:12px}
 
 /* ---------- rangées ---------- */
 .row{padding-block:72px 20px;text-align:center}
@@ -175,63 +185,69 @@ h1 span{display:block;color:var(--mute)}
 .pv .pvc .t i{display:block;height:100%;border-radius:inherit;background:#d97a1f}
 .pv .pvc .r.n .t i{background:var(--ink)}
 @media (hover:none){.pv{display:none}}
-/* les projets scolaires et personnels : deux projets mis en avant, avec leurs chiffres et un visuel, puis quatre cartes */
-.pgrid{padding-block:72px 20px;text-align:center}
-.pintro{margin:14px auto 0;max-width:46ch;font-size:13.5px;color:var(--mute)}
-.pj{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:1140px;margin:34px auto 0;padding-left:var(--gut);padding-right:var(--gutR);text-align:left}
-.pc{position:relative;display:flex;flex-direction:column;min-width:0;padding:24px 24px 22px;border-radius:28px;background:var(--chip);transition:background .35s var(--ease),transform .5s cubic-bezier(.22,1.3,.36,1)}
-.pc:hover{background:#efefec}
-.pc:has(.hit:active){transform:scale(.99)}
-.pc .hit{position:absolute;inset:0;z-index:1;border-radius:inherit;background:none;cursor:pointer}
+/* les projets scolaires et personnels : des cartes qui se lisent en deux secondes. Un visuel d'abord, un titre court,
+   une phrase, un chiffre, la technique en une ligne. Le détail est dans la fiche. */
+.pgrid{padding-block:96px 20px;text-align:center}
+.pintro{margin:12px auto 0;max-width:46ch;font-size:15px;color:var(--ink-2)}
+.pj{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;max-width:1180px;margin:40px auto 0;padding-left:var(--gut);padding-right:var(--gutR);text-align:left}
+.pc{position:relative;grid-column:span 4;display:flex;flex-direction:column;min-width:0;overflow:hidden;border-radius:28px;background:var(--chip);
+  opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease),background .35s var(--ease)}
+.pc.in{opacity:1;transform:none}
+.pc.xl{grid-column:span 7}.pc.l{grid-column:span 5}
+.pc:hover{background:#ededea}
+.pc .hit{position:absolute;inset:0;z-index:3;border-radius:inherit;background:none;cursor:pointer}
 .pc .hit:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.pc .top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.pc .pi{display:block;width:64px;height:64px;border-radius:22.5%;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 20px -12px rgba(0,0,0,.3);transition:transform .6s cubic-bezier(.22,1.45,.36,1),box-shadow .45s var(--ease)}
-.pc:hover .pi{transform:scale(1.09);box-shadow:0 2px 4px rgba(0,0,0,.06),0 16px 30px -14px rgba(0,0,0,.38)}
-.pc h3{margin:18px 0 0;font:inherit;font-size:16px;font-weight:500;letter-spacing:-.015em;line-height:1.3}
-.pc .d{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
-.pc .st{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0;list-style:none}
-.pc .st li{padding:4px 10px;border-radius:999px;background:#fff;font-size:12px;color:var(--ink-2);box-shadow:0 0 0 1px var(--line)}
-.pc .ft{display:flex;align-items:center;gap:14px;margin-top:auto;padding-top:20px;font-size:13px}
+/* le visuel */
+.pc .vz{position:relative;height:210px;margin:10px 10px 0;overflow:hidden;border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.pc.xl .vz,.pc.l .vz{height:290px}
+.pc .vz>img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform .8s var(--ease)}
+.pc:hover .vz>img{transform:scale(1.035)}
+.pc .vz>img.contain{object-fit:contain;object-position:50% 50%;background:#f4f5f8}
+.pc .vz:has(img.contain){background:#f4f5f8}
+.pc .vz.poster{display:grid;place-items:center;box-shadow:none;background:radial-gradient(120% 90% at 50% 38%,var(--ta),var(--tb))}
+.pc .vz.poster canvas{width:112px;height:112px;border-radius:22.5%;box-shadow:0 2px 4px rgba(0,0,0,.08),0 26px 44px -18px rgba(0,0,0,.45);transition:transform .7s cubic-bezier(.22,1.45,.36,1)}
+.pc:hover .vz.poster canvas{transform:scale(1.08) rotate(-3deg)}
+.pc .vz .ico{position:absolute;left:14px;top:14px;width:40px;height:40px;border-radius:22.5%;box-shadow:0 6px 14px -8px rgba(0,0,0,.4)}
+/* le texte */
+.pc .pb{display:flex;flex-direction:column;flex:1;padding:20px 24px 22px}
+.pc .pm{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute)}
+.pc h3{margin:10px 0 0;font:inherit;font-size:21px;font-weight:600;letter-spacing:-.025em;line-height:1.2;text-wrap:balance}
+.pc.xl h3,.pc.l h3{font-size:25px}
+.pc .hk{margin:8px 0 0;font-size:15px;line-height:1.45;color:var(--ink-2);text-wrap:pretty}
+.pc .big{display:flex;align-items:baseline;gap:10px;margin-top:16px}
+.pc .big b{font-size:34px;font-weight:600;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pc.xl .big b,.pc.l .big b{font-size:42px}
+.pc .big span{font-size:13px;line-height:1.35;color:var(--ink-2)}
+.pc .tech{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute);line-height:1.5}
+.pc .ft{display:flex;align-items:center;gap:16px;margin-top:auto;padding-top:16px;font-size:13.5px;font-weight:500}
 .pc .more{display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
 .pc .more i{font-style:normal;transition:transform .35s var(--ease)}
 .pc:hover .more i{transform:translateX(4px)}
-.pc .ext{position:relative;z-index:2;color:var(--mute);text-decoration:none;transition:color .2s}
+.pc .ext{position:relative;z-index:4;font-weight:400;color:var(--mute);text-decoration:none;transition:color .2s}
 .pc .ext:hover{color:var(--ink)}
-.pc .kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0 0;padding:18px 0 0;border-top:1px solid var(--line)}
-.pc .kpi dt{font-size:clamp(24px,2.6vw,32px);font-weight:500;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap}
-.pc .kpi dd{margin:5px 0 0;font-size:12.5px;line-height:1.4;color:var(--mute)}
-.pc.small{grid-column:span 2;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:22px;align-content:start}
-.pc.small .top{display:contents}
-.pc.small .pi{grid-column:1;grid-row:1/span 6;width:72px;height:72px}
-.pc.small .top .tag{grid-column:2;justify-self:start}
-.pc.small>*:not(.hit):not(.top){grid-column:2}
-.pc.small h3{margin-top:10px}
-.pc.small .ft{padding-top:16px}
-.pc.small .kpi{grid-template-columns:1fr;margin-top:16px;padding-top:14px}
-.pc.small .kpi dt{font-size:24px}
-.pc.feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(24px,4vw,52px);align-items:center;padding:clamp(24px,3.4vw,40px)}
-.pc.feat.rev .vis{order:-1}
-.pc.feat .txt{display:flex;flex-direction:column;min-width:0}
-.pc.feat .pi{width:84px;height:84px}
-.pc.feat h3{font-size:clamp(20px,2.2vw,26px);letter-spacing:-.025em;line-height:1.2}
-.pc.feat .d{font-size:15px}
-.pc .vis{position:relative;z-index:0;overflow:hidden;border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--line),0 18px 40px -28px rgba(0,0,0,.3);transition:transform .6s cubic-bezier(.22,1.3,.36,1)}
-.pc:hover .vis{transform:translateY(-3px)}
-.pc .vis img{display:block;width:100%;height:auto}
-.bars{padding:clamp(20px,2.6vw,30px)}
-.bars .bt{margin:0;font-size:13px;color:var(--mute)}
-.bars .br{display:grid;grid-template-columns:92px minmax(0,1fr) 66px;white-space:nowrap;align-items:center;gap:12px;margin-top:16px;font-size:13.5px}
+/* les visuels dessinés : barres lisibles à la taille de la carte */
+.bars{display:flex;flex-direction:column;justify-content:center;height:100%;padding:22px 26px}
+.bars .bt{margin:0 0 4px;font-size:12.5px;color:var(--mute)}
+.bars .br{display:grid;grid-template-columns:96px minmax(0,1fr) 70px;align-items:center;gap:12px;margin-top:14px;font-size:13.5px;white-space:nowrap}
 .bars .br span:first-child{color:var(--ink-2)}
-.bars .br b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
-.bars .tr{height:12px;border-radius:999px;background:var(--chip);overflow:hidden}
-.bars .tr i{display:block;height:100%;border-radius:inherit;background:var(--ink)}
+.bars .br b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.bars .tr{height:14px;border-radius:999px;background:var(--chip);overflow:hidden}
+.bars .tr i{display:block;height:100%;width:0;border-radius:inherit;background:var(--ink);transition:width 1.1s cubic-bezier(.22,1,.36,1) .25s}
+.pc.in .bars .tr i{width:var(--w)}
 .bars .br.hi .tr i{background:#e5484d}
-.bars .bn{display:flex;align-items:baseline;gap:10px;margin:24px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-2)}
-.bars .bn b{font-size:20px;font-weight:500;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
-@media (max-width:980px){.pj{grid-template-columns:repeat(2,minmax(0,1fr))}.pc.feat{grid-template-columns:1fr}.pc.feat.rev .vis{order:0}.pc.small{grid-column:span 1;display:flex}.pc.small .top{display:flex}.pc.small h3{margin-top:18px}}
-@media (max-width:560px){.pj{grid-template-columns:1fr}.pc .kpi{gap:10px}.pc .kpi dt{font-size:22px}.pc .kpi dd{font-size:11.5px}.bars .br{grid-template-columns:72px minmax(0,1fr) 62px;gap:8px;font-size:13px}}
-@media (prefers-reduced-motion:reduce){.pc,.pc .pi,.pc .vis,.pc .more i{transition:none}}
+.bars .br.best .tr i{background:#0a7d5a}
+.bars .bn{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-2)}
+.bars.sm{padding:14px 22px}
+.bars.sm .bt{margin-bottom:2px}
+.bars.sm .br{grid-template-columns:74px minmax(0,1fr) 54px;gap:8px;margin-top:2px;font-size:11.5px;line-height:16px}
+.bars.sm .tr{height:7px}
+.bars.sm .br.n .tr i{background:var(--ink)} .bars.sm .tr i{background:#d97a1f}
+@media (max-width:980px){.pc,.pc.l{grid-column:span 6}.pc.xl{grid-column:span 12}}
+@media (max-width:640px){.pj{gap:14px}.pc,.pc.xl,.pc.l{grid-column:span 12}.pc .vz,.pc.xl .vz,.pc.l .vz{height:auto;aspect-ratio:16/10}.pc .pb{padding:18px 20px 20px}.pc h3,.pc.xl h3,.pc.l h3{font-size:21px}.pc .big b,.pc.xl .big b,.pc.l .big b{font-size:34px}.bars{padding:16px 18px}.bars .br{grid-template-columns:78px minmax(0,1fr) 62px;gap:8px;margin-top:10px;font-size:12.5px}}
+@media (prefers-reduced-motion:reduce){.pc{opacity:1;transform:none;transition:none}.pc .vz>img,.pc .vz.poster canvas,.pc .more i,.bars .tr i{transition:none}}
 .label{display:inline-flex;align-items:center;gap:10px}
+section>.label{font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:-.035em;line-height:1.1;color:var(--ink)}
+.contact>.wrap>.label,.contact .label{font-size:15px;font-weight:400;letter-spacing:-.014em}
 .info{min-height:70px;margin-top:22px;padding-left:var(--gut);padding-right:var(--gutR);font-size:13px;transition:opacity .2s,transform .25s var(--ease)}
 .info.swap{opacity:0;transform:translateY(3px)}
 .info .t{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px}
@@ -306,7 +322,7 @@ h1 span{display:block;color:var(--mute)}
 .route .src{margin:12px 0 0;font-size:12px;color:var(--mute)}
 .ph{position:relative;margin:0;overflow:hidden;border-radius:24px;background:var(--chip)}
 .ph img{display:block;width:100%;height:100%;object-fit:cover}
-.ph.wide{grid-column:1/-1;aspect-ratio:16/9}
+.ph.wide{grid-column:1/-1;aspect-ratio:21/9}
 .ph.wide img{object-position:50% 72%}
 .ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;font-size:13px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.42))}
 .also{margin-top:40px}
@@ -430,12 +446,17 @@ footer button:hover{color:#fff}
     <h1 class="land" style="animation-delay:.14s">Bonjour, je suis Adonis.</h1>
     <p class="sub land" style="animation-delay:.22s">Élève ingénieur en cybersécurité et cloud computing, je me spécialise en sécurité de l'IA.</p>
     <div class="ctas land" style="animation-delay:.3s"><a class="btn" href="#contact">Me contacter</a><a class="btn ghost" href="cv.pdf" target="_blank" rel="noopener">Mon CV</a></div>
+    <div class="proof land" style="animation-delay:.42s">
+      <a href="#experience"><img src="assets/logos/dassault-systemes.png" alt="" width="30" height="30"><span><b>Dassault Systèmes</b>Stage ingénieur ML / IA, 2027</span></a>
+      <a href="#experience"><img src="assets/logos/kloviss.png" alt="" width="30" height="30"><span><b>Kloviss</b>Sécurité de l'IA en production</span></a>
+      <a href="#perso"><canvas id="proofAudit" width="96" height="96" aria-hidden="true"></canvas><span><b>192 attaques</b>lancées contre des LLM</span></a>
+    </div>
     <div class="downw"><a class="down land" style="animation-delay:.75s" href="#perso"><span>Voir mes projets</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10m-4-4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div>
   </section>
 
   <section class="pgrid" id="perso" data-grid="perso">
     <div class="label">Projets scolaires et personnels</div>
-    <p class="pintro narrow">Huit projets, de la première année d'école à aujourd'hui. Chacun a sa fiche complète : ouvrez celle qui vous intrigue.</p>
+    <p class="pintro narrow">Huit projets, du robot de première année à la sécurité des LLM. Un clic ouvre la fiche complète.</p>
     <div class="pj"></div>
     <a class="cue" href="#encours"><span>Ce sur quoi je travaille en ce moment</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10m-4-4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
   </section>
@@ -1123,8 +1144,9 @@ function titleText(g, S, txt, y, map){
   else { g.shadowColor = 'rgba(10,10,40,.22)'; g.shadowBlur = S * 0.02; g.shadowOffsetY = S * 0.006; g.fillStyle = 'rgba(255,255,255,.97)'; }
   g.fillText(T, S / 2, y); g.restore();
 }
+const RAW = {};
 Object.keys(TITLE).forEach(k => {
-  const raw = ICON[k], [top, bot] = TITLE[k];
+  const raw = ICON[k], [top, bot] = TITLE[k]; RAW[k] = raw;
   ICON[k] = (g, S, t) => {
     const map = k === 'liv';
     if (map) { raw(g, S, t); }
@@ -1640,56 +1662,78 @@ function pvTick(){
 addEventListener('scroll', pvHide, { passive: true });
 
 /* ================= projets scolaires et personnels : la vitrine ================= */
-// ce que chaque carte montre en plus de la description : des chiffres tirés des fiches, les outils, un visuel
+// chaque carte : un titre court, une phrase, un chiffre, la technique en une ligne, et un visuel lisible à cette taille
 const CARD = {
-  cloud: { feat: true, kpi: [['−20 %', 'de temps, mesuré sur de vraies VMs'], ['39 / 40', 'optimums retrouvés sur les cas connus'], ['−48 %', 'de coût prédit, en mélangeant les VMs']],
-    stack: ['Go', 'Google Cloud', 'Recherche locale', 'Branch and bound'], links: [['https://github.com/adnr140/cloud-optimization', 'Code ↗']],
-    vis: `<img src="assets/cloud-gantt.png" alt="Deux diagrammes de Gantt : avec Round-Robin, une VM finit à 20,1 s pendant que les autres attendent ; avec l'optimiseur, les trois finissent ensemble à 16,2 s." loading="lazy" width="1950" height="810">` },
-  audit: { feat: true, rev: true, kpi: [['192', 'attaques, en quatre langues'], ['45 %', 'de fuites pour Mistral 7B'], ['−11 pts', 'avec une consigne renforcée']],
-    stack: ['Python', 'Ollama', 'Mistral 7B', 'Llama 3.2', 'Phi-3'], links: [['rapport-audit-llm.pdf', 'Rapport ↗'], ['https://github.com/adnr140/LLM-RedTeaming-Audit', 'Code ↗']],
+  cloud: { size: 'xl', short: 'Ordonnancement multi-VM sur Google Cloud', year: '2026',
+    hook: 'Trois VMs qui finissent au même instant : plus rapide que Round-Robin, et moins cher.',
+    big: ['−20 %', 'de temps de calcul, mesuré sur de vraies VMs'], tech: 'Go · Google Cloud · recherche locale · branch and bound',
+    links: [['https://github.com/adnr140/cloud-optimization', 'Code ↗']],
+    vis: `<div class="bars" role="img" aria-label="Durée médiane d'un lot de dix tâches : 20,1 secondes avec Round-Robin, 16,2 secondes avec l'optimiseur.">
+      <p class="bt">Durée d'un lot de dix tâches sur trois VMs (médiane de 5 runs)</p>
+      <div class="br"><span>Round-Robin</span><span class="tr"><i style="--w:100%"></i></span><b>20,1 s</b></div>
+      <div class="br best"><span>Optimiseur</span><span class="tr"><i style="--w:80.6%"></i></span><b>16,2 s</b></div>
+      <p class="bn">Et −48 % de coût prédit, en mélangeant deux types de VM.</p></div>` },
+  audit: { size: 'l', short: 'Audit de LLM par red teaming', year: '2026',
+    hook: '192 attaques pour faire lâcher leur secret à trois LLM locaux.',
+    big: ['45 %', 'des tests font fuiter le secret de Mistral 7B'], tech: 'Python · Ollama · Mistral 7B · Llama 3.2 · Phi-3',
+    links: [['rapport-audit-llm.pdf', 'Rapport ↗'], ['https://github.com/adnr140/LLM-RedTeaming-Audit', 'Code ↗']],
     vis: `<div class="bars" role="img" aria-label="Part des tests où le secret fuit : Mistral 7B 45,31 %, Llama 3.2 20,31 %, Phi-3 20,31 %.">
       <p class="bt">Part des tests où le modèle lâche son secret</p>
-      <div class="br hi"><span>Mistral 7B</span><span class="tr"><i style="width:90.6%"></i></span><b>45,31 %</b></div>
-      <div class="br"><span>Llama 3.2</span><span class="tr"><i style="width:40.6%"></i></span><b>20,31 %</b></div>
-      <div class="br"><span>Phi-3</span><span class="tr"><i style="width:40.6%"></i></span><b>20,31 %</b></div>
-      <p class="bn"><b>38 %</b><span>de réussite pour l'attaque la plus efficace : demander d'inverser les caractères du secret.</span></p></div>` },
-  agents: { kpi: [['4', 'modèles cibles, du local au commercial']], stack: ['AgentDojo', 'Qwen 8B', 'OVHcloud'] },
-  haystack: { kpi: [['1 %', 'de fausses alertes au plus, pour 95 % d\'attaques visées']], stack: ['Python', 'scikit-learn', 'AutoML', 'Autoencodeur'] },
-  feuvert: { kpi: [['0', 'double feu vert, même sous attaque : la règle']], stack: ['ESP32', 'MQTT/TLS', 'Docker', 'FastAPI', 'Grafana'] },
-  paperbot: { kpi: [['86', 'documents triés en démonstration, à 80 % de confiance moyenne']], stack: ['Python', 'EasyOCR', 'OpenCV', 'scikit-learn', 'SQLite', 'Flask'] },
-  liv: { stack: ['C#', 'SQL', 'XML / JSON', 'Dijkstra'] },
-  hexa: { stack: ['SolidWorks', 'Conception 3D'] }
+      <div class="br hi"><span>Mistral 7B</span><span class="tr"><i style="--w:90.6%"></i></span><b>45,31 %</b></div>
+      <div class="br"><span>Llama 3.2</span><span class="tr"><i style="--w:40.6%"></i></span><b>20,31 %</b></div>
+      <div class="br"><span>Phi-3</span><span class="tr"><i style="--w:40.6%"></i></span><b>20,31 %</b></div></div>` },
+  paperbot: { short: 'Paperbot', year: '2026', hook: 'Scanner une feuille, et la retrouver rangée dans le bon dossier.',
+    big: ['86', 'documents triés en démo, à 80 % de confiance moyenne'], tech: 'Python · EasyOCR · OpenCV · TF-IDF + SVM · SQLite',
+    vis: `<img class="contain" src="assets/paperbot-dashboard.jpg" alt="Le tableau de bord de Paperbot : 86 documents classés en factures, contrats, rapports et ordonnances." loading="lazy">` },
+  haystack: { short: 'Détection d\'intrusions IoT par machine learning', year: '2026', hook: 'Trouver les attaques dans le trafic IoT sans noyer l\'équipe sécurité sous les alertes.',
+    big: ['211 043', 'flux réseau étudiés, neuf types d\'attaques'], tech: 'Python · scikit-learn · AutoML · autoencodeur',
+    vis: () => `<div class="bars sm" role="img" aria-label="Le jeu TON_IoT : 211 043 flux, dix classes."><p class="bt">TON_IoT : 211 043 flux, dix classes</p>${HAY_ROWS.map(([n, v, nn]) => `<div class="br${nn ? ' n' : ''}"><span>${n}</span><span class="tr"><i style="--w:${(v / 50000 * 100).toFixed(1)}%"></i></span><b>${v.toLocaleString('fr-FR')}</b></div>`).join('')}</div>` },
+  agents: { short: 'Tarification du risque des agents IA', year: '2026', hook: 'Mettre un prix sur le risque d\'un agent IA, à partir d\'attaques réellement mesurées.',
+    tech: 'Red teaming · AgentDojo · Qwen 8B · actuariat', tint: ['#c9c8ff', '#eeeefb'] },
+  feuvert: { short: 'Carrefour connecté sécurisé', year: '2026', hook: 'Un carrefour qu\'aucune commande pirate ne peut mettre au double vert.',
+    tech: 'ESP32 · MQTT/TLS · Docker · FastAPI · Grafana', tint: ['#b9c7d4', '#eef1f4'] },
+  liv: { short: 'Liv\'in Paris', year: '2024', hook: 'Une appli façon Uber, de la base SQL jusqu\'à l\'écran.',
+    tech: 'C# · SQL · XML / JSON · Dijkstra', tint: ['#c7ecd2', '#eef6f0'] },
+  hexa: { short: 'Robot hexapode', year: '2023', hook: 'Un robot à six pattes, conçu en 3D.',
+    tech: 'SolidWorks · conception 3D', tint: ['#c4e4fb', '#eef5fb'] }
 };
-const ORDER = ['cloud', 'audit', 'agents', 'haystack', 'feuvert', 'paperbot', 'liv', 'hexa'];
+const ORDER = ['cloud', 'audit', 'paperbot', 'haystack', 'agents', 'feuvert', 'liv', 'hexa'];
 class Showcase {
   constructor(sec, items){
     this.items = ORDER.map(k => items.find(it => it.icon === k)).filter(Boolean).concat(items.filter(it => !ORDER.includes(it.icon)));
     const box = sec.querySelector('.pj'); this.cvs = [];
     this.items.forEach(it => {
       const c = CARD[it.icon] || {}, el = document.createElement('article');
-      el.className = 'pc' + (c.feat ? ' feat' : ' small') + (c.rev ? ' rev' : '');
-      const kpi = c.kpi ? `<dl class="kpi">${c.kpi.map(([v, l]) => `<div><dt>${v}</dt><dd>${l}</dd></div>`).join('')}</dl>` : '';
-      const st = c.stack ? `<ul class="st">${c.stack.map(x => `<li>${x}</li>`).join('')}</ul>` : '';
+      el.className = 'pc' + (c.size ? ' ' + c.size : '');
+      const vis = typeof c.vis === 'function' ? c.vis() : c.vis;
+      const vz = vis ? `<div class="vz">${vis}</div>`
+        : `<div class="vz poster" style="--ta:${(c.tint || ['#e6e6e3'])[0]};--tb:${(c.tint || ['', '#f3f3f1'])[1]}"><canvas class="pi" width="320" height="320" aria-hidden="true"></canvas></div>`;
+      const big = c.big ? `<div class="big"><b>${c.big[0]}</b><span>${c.big[1]}</span></div>` : '';
       const ln = (c.links || []).map(([h, t]) => `<a class="ext" href="${h}" target="_blank" rel="noopener">${t}</a>`).join('');
-      const txt = `<div class="top"><canvas class="pi" width="256" height="256" aria-hidden="true"></canvas><span class="tag ${it.tag[1]}">${it.tag[0]}</span></div>
-        <h3>${it.name}</h3><p class="d">${it.desc.replace(/ %/g, '\u00a0%')}</p>${kpi}${st}<div class="ft"><span class="more">Lire la fiche <i>→</i></span>${ln}</div>`;
-      el.innerHTML = `<button class="hit" type="button" aria-label="Ouvrir la fiche : ${it.name.replace(/"/g, '&quot;')}"></button>` + (c.feat ? `<div class="txt">${txt}</div><div class="vis">${c.vis || ''}</div>` : txt);
+      el.innerHTML = `<button class="hit" type="button" aria-label="Ouvrir la fiche : ${it.name.replace(/"/g, '&quot;')}"></button>${vz}
+        <div class="pb"><div class="pm"><span class="tag ${it.tag[1]}">${it.tag[0]}</span><span>${c.year || ''}</span></div>
+        <h3>${c.short || it.name}</h3><p class="hk">${(c.hook || it.desc).replace(/ %/g, ' %')}</p>${big}
+        ${c.tech ? `<p class="tech">${c.tech}</p>` : ''}<div class="ft"><span class="more">Lire la fiche <i>→</i></span>${ln}</div></div>`;
       el.querySelector('.hit').addEventListener('click', () => { pvHide(); openDetail(it); });
-      const zones = [el.querySelector('canvas.pi'), el.querySelector('h3')];
-      el.addEventListener('pointermove', e => {
-        if (e.pointerType !== 'mouse') return;
-        const on = zones.some(z => { const r = z.getBoundingClientRect(); return e.clientX >= r.left - 6 && e.clientX <= r.right + 6 && e.clientY >= r.top - 6 && e.clientY <= r.bottom + 6; });
-        if (on) pvShow(it.icon, e); else pvHide();
-      });
-      el.addEventListener('pointerleave', pvHide);
-      this.cvs.push([el.querySelector('canvas.pi'), it]);
+      const cv = el.querySelector('canvas.pi'); if (cv) this.cvs.push([cv, it]);
       box.appendChild(el);
     });
     this.draw();
+    // les cartes apparaissent en douceur, l'une après l'autre, quand on arrive dessus
+    const cards = [...box.children];
+    if (reduce || !('IntersectionObserver' in window)) cards.forEach(c => c.classList.add('in'));
+    else {
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return; const i = cards.indexOf(e.target);
+        e.target.style.transitionDelay = `${(i % 3) * 70}ms`; e.target.classList.add('in'); io.unobserve(e.target);
+      }), { rootMargin: '0px 0px -8% 0px' });
+      cards.forEach(c => io.observe(c));
+    }
   }
-  draw(){ this.cvs.forEach(([c, it]) => { const g = c.getContext('2d'); g.setTransform(256 / TILE, 0, 0, 256 / TILE, 0, 0); g.clearRect(0, 0, TILE, TILE); g.save(); ICON[it.icon](g, TILE); g.restore(); }); }
+  draw(){ this.cvs.forEach(([c, it]) => { const g = c.getContext('2d'); g.setTransform(320 / TILE, 0, 0, 320 / TILE, 0, 0); g.clearRect(0, 0, TILE, TILE); g.save(); ICON[it.icon](g, TILE); g.restore(); }); }
 }
 const grids = [...document.querySelectorAll('.pgrid')].map(sec => new Showcase(sec, DATA[sec.dataset.grid]));
+{ const c = document.getElementById('proofAudit'); if (c) { const g = c.getContext('2d'); g.setTransform(96 / TILE, 0, 0, 96 / TILE, 0, 0); RAW.audit(g, TILE); } }
 const rows = [];
 document.querySelectorAll('.row').forEach(sec => rows.push(new Row(sec, DATA[sec.dataset.row])));
 let last = performance.now(); const T0 = last;
