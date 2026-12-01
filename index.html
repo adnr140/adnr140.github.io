@@ -39,6 +39,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
+html.sm{scroll-behavior:auto!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--sans);letter-spacing:-.014em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
 a{color:inherit}
 button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
@@ -189,7 +190,7 @@ html.cc.out .cur-dot,html.cc.out .cur-ring{opacity:0}
 .pv.on{opacity:1}
 .pv .pv-in{width:var(--pw,320px);overflow:hidden;border-radius:16px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 28px 60px -22px rgba(0,0,0,.5);transform:scale(.86);transform-origin:var(--po,0 0);transition:transform .5s cubic-bezier(.22,1.4,.36,1)}
 .pv.on .pv-in{transform:scale(1)}
-.pv img{display:block;width:100%;height:auto}
+.pv img,.pv video{display:block;width:100%;height:auto}
 .pv .pvc{padding:16px 18px 18px;font-size:12px;color:var(--ink-2)}
 .pv .pvc p{margin:0 0 10px;color:var(--mute)}
 .pv .pvc .r{display:grid;grid-template-columns:62px minmax(0,1fr) 46px;align-items:center;gap:8px;margin-top:5px;white-space:nowrap}
@@ -519,7 +520,7 @@ footer button:hover{color:#fff}
 .detail{max-width:620px;margin:0 auto;padding:10px 20px 60px}
 .detail .ic{width:120px;height:120px;margin:0 auto;display:block;border-radius:22.5%;object-fit:cover}
 .detail .shot{display:block;margin:24px 0 0;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
-.detail .shot img{display:block;width:100%;height:auto}
+.detail .shot img,.detail .shot video{display:block;width:100%;height:auto}
 .detail .shot + p{margin-top:20px}
 .detail .shot.phone{max-width:260px;margin:24px auto 0;border-radius:36px;box-shadow:none}
 .detail .hd{text-align:center;margin-top:14px}
@@ -1415,6 +1416,7 @@ const DATA = {
     { icon: 'overdisc', name: 'Overdisc', tag: ['Prototype', 'build'], desc: 'Découvrir de la musique comme on lit une carte : chaque artiste est un point relié à ses voisins, sur un graphe ou sur un globe.', meta: 'Prototype · JavaScript, d3, WebGL',
       body: `<p class="lead">La musique, comme une carte : nos écoutes deviennent un graphe où chaque artiste est un point, relié à ses voisins.</p>
 <div class="shot"><img src="assets/overdisc-wordmark.jpg" alt="Le logo d'Overdisc : un tourbillon spectral vert, violet et orange, à côté du nom « overdisc »." loading="lazy" width="1256" height="512"></div>
+<div class="shot"><video src="assets/overdisc-demo.mp4" poster="assets/overdisc-demo.jpg" autoplay muted loop playsinline controls preload="metadata" width="1280" height="800" aria-label="Démonstration d'Overdisc : on parcourt le graphe des artistes, on ouvre la carte de Tame Impala, on passe aux genres, puis on lance un morceau dans le lecteur."></video></div>
 <p>Les applis de streaming recommandent en ligne droite, alors on écoute en boucle les mêmes artistes. Overdisc montre plutôt la forme de nos goûts, et ce qu'il y a juste à côté. Chaque point ne propose qu'un seul inconnu à la fois : on avance au rythme de sa curiosité, en suivant les liens, en tournant un globe ou en lançant un dé.</p>
 <div class="shot"><img src="assets/overdisc-graphe.jpg" alt="Le graphe d'Overdisc : des points colorés par genre, reliés par des courbes fines, avec les noms Daft Punk, Kendrick Lamar, Radiohead, Stromae, Air…" loading="lazy" width="1600" height="1000"></div>
 <h4>Le point devient une carte</h4><p>Un clic, et le point s'étire en carte de verre liquide, liserée de sa couleur. Elle reste accrochée à son point quand on déplace le graphe, et les voisins s'écartent pour lui laisser de la place. Elle montre une photo, une bio courte, ce qui relie l'artiste aux autres (« ils ont joué ensemble », « membres communs »), et une radio qui démarre toute seule.</p>
@@ -1756,6 +1758,51 @@ class Row {
 const sheet = document.getElementById('sheet'), menu = document.getElementById('menu');
 
 
+
+/* ================= un défilement plus doux : la molette glisse au lieu de sauter, les ancres s'y rendent en douceur ================= */
+const SM = (() => {
+  if (reduce || !matchMedia('(hover: hover) and (pointer: fine)').matches) return null;
+  const root = document.documentElement; root.classList.add('sm');
+  let cur = scrollY, tgt = scrollY, run = false, last = 0, mine = 0, glide = null;
+  const max = () => root.scrollHeight - innerHeight;
+  const ease = t => t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+  const frame = t => {
+    if (!run) return;
+    if (glide) {
+      const k = Math.min(1, (t - glide.t0) / glide.d); cur = glide.a + (glide.b - glide.a) * ease(k); tgt = cur;
+      if (k >= 1) { glide = null; run = false; }
+    } else {
+      const dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016;
+      cur += (tgt - cur) * (1 - Math.exp(-dt * 9));
+      if (Math.abs(tgt - cur) < 0.4) { cur = tgt; run = false; }
+    }
+    last = t; mine++; scrollTo(0, cur);
+    if (run) requestAnimationFrame(frame); else last = 0;
+  };
+  const go = () => { if (!run) { run = true; last = 0; requestAnimationFrame(frame); } };
+  addEventListener('wheel', e => {
+    if (e.defaultPrevented || e.ctrlKey || document.body.style.overflow === 'hidden' || introOn) return;
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    const k = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
+    if (!run) cur = tgt = scrollY;
+    glide = null; tgt = Math.max(0, Math.min(max(), tgt + e.deltaY * k)); go();
+  }, { passive: false });
+  // un défilement venu d'ailleurs (clavier, barre de défilement) : on se recale dessus
+  addEventListener('scroll', () => { if (mine > 0) { mine--; return; } if (!run) cur = tgt = scrollY; }, { passive: true });
+  addEventListener('keydown', () => { if (run && !glide) { run = false; cur = tgt = scrollY; } });
+  return {
+    to(y){ const b = Math.max(0, Math.min(max(), y)), a = scrollY, dist = Math.abs(b - a); cur = a; glide = { a, b, t0: performance.now(), d: Math.min(1400, 550 + dist * 0.22) }; go(); }
+  };
+})();
+const scrollToEl = el => { if (!el) return; const y = el.getBoundingClientRect().top + scrollY; if (SM) SM.to(y); else el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); };
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || !SM || a.closest('#menu')) return;
+  const id = a.getAttribute('href'); if (id.length < 2) return;
+  const t = document.querySelector(id); if (!t) return;
+  e.preventDefault(); scrollToEl(t);
+});
+
 /* ================= le curseur ================= */
 if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   const dot = document.querySelector('.cur-dot'), ring = document.querySelector('.cur-ring'), root = document.documentElement;
@@ -1779,7 +1826,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
 const HAY_ROWS = [['Normal', 50000, 1], ['Backdoor', 20000], ['DDoS', 20000], ['DoS', 20000], ['Injection', 20000], ['Password', 20000], ['Ransomware', 20000], ['Scanning', 20000], ['XSS', 20000], ['MITM', 1043]];
 const PREVIEW = {
   cloud: { img: 'assets/cloud-burst.png', w: 380 }, audit: { img: 'assets/audit-heatmap.jpg', w: 360 }, feuvert: { img: 'assets/feuvert-archi.jpg', w: 380 },
-  mirage: { img: 'assets/mirage-site.jpg', w: 380 }, voiture: { img: 'assets/voiture-ideale.jpg', w: 380 }, overdisc: { img: 'assets/overdisc-graphe.jpg', w: 400 },
+  mirage: { img: 'assets/mirage-site.jpg', w: 380 }, voiture: { img: 'assets/voiture-ideale.jpg', w: 380 }, overdisc: { video: 'assets/overdisc-demo.mp4', poster: 'assets/overdisc-demo.jpg', w: 440 },
   topple: { img: 'assets/topple-screen.jpg', w: 190 }, paperbot: { img: 'assets/paperbot-dashboard.jpg', w: 380 },
   haystack: { w: 300, html: `<div class="pvc"><p>TON_IoT : 211 043 flux, dix classes</p>${HAY_ROWS.map(([n, v, nn]) => `<div class="r${nn ? ' n' : ''}"><span>${n}</span><span class="t"><i style="width:${(v / 50000 * 100).toFixed(1)}%"></i></span><span>${v.toLocaleString('fr-FR')}</span></div>`).join('')}</div>` }
 };
@@ -1793,13 +1840,14 @@ function pvShow(key, e){
   const P = PREVIEW[key];
   if (key !== pvKey) {
     pvKey = key; pvIn.style.setProperty('--pw', P.w + 'px');
-    pvIn.innerHTML = P.html || `<img src="${P.img}" alt="">`;
+    pvIn.innerHTML = P.html || (P.video ? `<video src="${P.video}" poster="${P.poster}" muted loop playsinline autoplay preload="auto"></video>` : `<img src="${P.img}" alt="">`);
+    const v = pvIn.querySelector('video'); if (v) { v.muted = true; v.play().catch(() => {}); }
   }
   pvT.x = e.clientX; pvT.y = e.clientY;
-  if (!pvOn) { pvOn = true; pvP.x = pvT.x; pvP.y = pvT.y; pv.classList.add('on'); }
+  if (!pvOn) { pvOn = true; pvP.x = pvT.x; pvP.y = pvT.y; pv.classList.add('on'); const v = pvIn.querySelector('video'); if (v) v.play().catch(() => {}); }
   if (!pvRaf) pvRaf = requestAnimationFrame(pvTick);
 }
-function pvHide(){ if (!pvOn) return; pvOn = false; pv.classList.remove('on'); }
+function pvHide(){ if (!pvOn) return; pvOn = false; pv.classList.remove('on'); const v = pvIn.querySelector('video'); if (v) v.pause(); }
 function pvTick(){
   pvRaf = 0;
   const k = reduce ? 1 : 0.2; pvP.x += (pvT.x - pvP.x) * k; pvP.y += (pvT.y - pvP.y) * k;
@@ -2177,7 +2225,7 @@ function birdFly(on){
 }
 addEventListener('resize', () => { if (!menu.hidden) birdFly(true); });
 menu.addEventListener('scroll', () => { if (!menu.hidden) birdFly(true); }, { passive: true });
-menu.querySelectorAll('ol a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const id = a.getAttribute('href'); lastFocus = null; closeSheets(); setTimeout(() => { const t = document.querySelector(id); if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }, 220); }));
+menu.querySelectorAll('ol a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const id = a.getAttribute('href'); lastFocus = null; closeSheets(); setTimeout(() => scrollToEl(document.querySelector(id)), 220); }));
 veil.addEventListener('click', closeSheets);
 document.getElementById('sheetX').addEventListener('click', closeSheets);
 let sheetAnim = 0;
