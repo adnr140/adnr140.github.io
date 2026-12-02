@@ -387,6 +387,7 @@ section>.label{font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:-.0
 .tag{padding:1px 8px;border-radius:999px;background:var(--chip);color:var(--mute);font-size:11px}
 .tag.live{background:#e8f6ee;color:#1f7d4b}
 .tag.build{background:#fff1e3;color:#a85a17}
+.tag.soon{background:#eef0f4;color:#4a5568}
 .info p{margin:3px auto 0;max-width:46ch;color:var(--mute)}
 .stage{position:relative;height:clamp(380px,60vh,560px);margin-top:6px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none}
 .stage.drag{cursor:grabbing}
@@ -590,7 +591,7 @@ footer button:hover{color:#fff}
     <div class="proof land" style="animation-delay:.42s">
       <a href="#experience"><span class="mq" data-mq="exp" aria-hidden="true"></span><span><b>Mes expériences</b>Stages, missions et engagements</span></a>
       <a href="#perso"><span class="mq" data-mq="perso" aria-hidden="true"></span><span><b>Ce que j'ai construit</b>8 projets scolaires et personnels</span></a>
-      <a href="#encours"><span class="mq" data-mq="now" aria-hidden="true"></span><span><b>Ce que je construis</b>4 projets, en ce moment</span></a>
+      <a href="#encours"><span class="mq" data-mq="now" aria-hidden="true"></span><span><b>Ce que je construis</b>3 projets, et Mirage en préparation</span></a>
     </div>
     <div class="downw"><a class="down land" style="animation-delay:.75s" href="#perso"><span>Voir mes projets</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10m-4-4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div>
   </section>
@@ -607,7 +608,7 @@ footer button:hover{color:#fff}
     <div class="info" aria-live="polite"></div>
     <div class="stage" tabindex="0" aria-label="Ce sur quoi je travaille en ce moment : flèches gauche et droite pour défiler, Entrée pour ouvrir"><canvas aria-hidden="true"></canvas></div>
     <div class="ctrls"><button class="prev" type="button" aria-label="Précédent"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="open" type="button" aria-label="Ouvrir la fiche"><i></i></button><button class="next" type="button" aria-label="Suivant"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-    <p class="cap narrow"><b>Ce que je construis, en parallèle de l'école.</b>Mon activité de consultant en sécurité de l'IA, un outil pour choisir sa voiture, un jeu mobile, et Overdisc, pour découvrir de la musique comme on lit une carte.</p>
+    <p class="cap narrow"><b>Ce que je construis, en parallèle de l'école.</b>Overdisc, pour découvrir de la musique comme on lit une carte, Topple, un jeu mobile, et Voiture Idéale, pour choisir sa voiture. Et Mirage, mon activité de conseil en sécurité de l'IA, en préparation.</p>
     <a class="cue" href="#experience"><span>Mon expérience</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10m-4-4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
   </section>
 
@@ -863,7 +864,7 @@ let winReady = false, readyAt = 0, wsLaunch = 1;
 const lines = [
   ['cmd', 'npx start portfolio'],
   ['ok', '✓ ingénieur  ESILV, sécurité de l\'IA'],
-  ['ok', '✓ projets    5 terminés, 5 en cours'],
+  ['ok', '✓ projets    5 terminés, 6 en cours'],
   ['ok', '✓ passions   course, musique, F1'],
   ['b', '➜ prêt       adnr140.github.io']
 ];
@@ -1391,36 +1392,6 @@ const DATA = {
       body: `<p class="lead">La conception 3D d'un robot à six pattes, sous SolidWorks.</p><p>Mon premier projet d'ingénieur, en première année à l'ESILV (PIX 1).</p>` }
   ],
   now: [
-    { icon: 'mirage', name: 'Mirage', tag: ['En cours', 'build'], desc: 'Mon activité de consultant en sécurité de l\'IA : trouver la faille des RAG et des agents IA avant l\'attaquant.', meta: 'Depuis sept. 2026 · micro-entreprise',
-      body: `<p class="lead">Trouvez la faille avant l'attaquant.</p>
-<p>Mon activité de consultant : l'audit de sécurité des RAG et des agents IA. Le client sait où ils cèdent, et quoi corriger. L'état de départ est mesuré et l'écart d'arrivée documenté, pour pouvoir le prouver à ses clients, ses auditeurs et ses investisseurs.</p>
-<div class="shot"><img src="assets/mirage-site.jpg" alt="Le site de Mirage : « Trouvez la faille avant l'attaquant. », et les trois audits avec leurs prix." loading="lazy" width="1400" height="789"></div>
-<h4>Trois audits, prix affichés (hors taxes, à partir de)</h4><ul>
-<li><b>1 200 €</b><span>Diagnostic flash, en 48 heures : vous savez où votre assistant cède.</span></li>
-<li><b>3 800 €</b><span>Audit et sécurisation RAG, en 4 à 6 jours : plus aucun client ne lit les documents d'un autre.</span></li>
-<li><b>3 800 €</b><span>Audit et sécurisation des agents IA, en 4 à 6 jours : votre agent ne fait que ce que vous avez prévu.</span></li>
-<li><b>600 €</b><span>Tests en continu, par mois : une faille fermée le reste, mise à jour après mise à jour.</span></li></ul>
-<p class="note">Un appel de cadrage de 20 minutes, gratuit, et une proposition chiffrée sous 72 heures.</p>` },
-    { icon: 'voiture', name: 'Voiture Idéale', tag: ['En construction', 'build'], desc: 'Trouver sa prochaine voiture en 10 questions, parmi les 328 modèles vendus neufs en France.', meta: 'Web · prototype en ligne',
-      body: `<p class="lead">Choisir sa voiture sans se tromper : dix questions simples, et tout le marché comparé.</p>
-<p>On part de votre vie, pas de la fiche technique : budget, passagers, trajets. L'outil passe ensuite les 328 modèles vendus neufs en France au même crible (consommation, places, gabarit, remorquage) et explique pourquoi une voiture vous va, ce qu'il faut surveiller, et pourquoi les autres ont été écartées.</p>
-<h4>Des données publiques, vérifiables</h4><ul>
-<li class="plain"><span>Agence européenne pour l'environnement : consommation, CO2, autonomie et puissance des voitures neuves immatriculées en France depuis 2010.</span></li>
-<li class="plain"><span>RDW, le registre néerlandais des véhicules : places, dimensions et poids tractable.</span></li>
-<li class="plain"><span>ADEME, et les prix catalogue des constructeurs, relevés un par un.</span></li></ul>
-<a class="shot" href="https://voiture-ideale.adonis-ravier.workers.dev/" target="_blank" rel="noopener"><img src="assets/voiture-ideale.jpg" alt="La page d'accueil de Voiture Idéale : « Trouvez votre prochaine citadine électrique », un curseur de budget et des voitures en vignettes." loading="lazy" width="1400" height="716"></a>
-<div class="links">${L('https://voiture-ideale.adonis-ravier.workers.dev/', 'Ouvrir le site ↗')}</div>
-<p class="note">Les réponses restent sur l'appareil, et aucun constructeur ne paie pour apparaître. En construction : les données sont encore celles d'un prototype.</p>` },
-    { icon: 'topple', name: 'Topple', tag: ['En développement', 'build'], desc: 'Un jeu mobile : poser des dominos, relier les flèches, puis tout faire tomber d\'une seule touche, pour la plus longue chaîne.', meta: 'Jeu mobile · développement précoce',
-      body: `<p class="lead">Pose des dominos, relie les flèches, puis fais tout tomber d'une seule touche. Le but : la plus longue chaîne.</p>
-<div class="shot phone"><img src="assets/topple-screen.jpg" alt="L'écran de jeu de Topple : le score, 3 250, un plateau en bois de 8 cases sur 8 avec des dominos posés, et les pièces à placer en bas." loading="lazy" width="436" height="824"></div>
-<p>Comme dans Block Blast, on reçoit trois pièces choisies pour bien s'emboîter dans le plateau, et on les attrape au doigt. Rien ne disparaît tout seul : c'est le joueur qui décide quand pousser. Les dominos dorés divisent la chaîne en trois, les dominos arc-en-ciel doublent les points de toute la chaîne qui les renverse. Une partie dure 5 à 8 minutes, et se perd souvent de justesse.</p>
-<h4>Six thèmes à débloquer pendant la partie</h4><ul>
-<li><b>Départ</b><span>Feutre</span></li><li><b>2 500</b><span>Bois</span></li><li><b>7 000</b><span>Marbre</span></li><li><b>15 000</b><span>Néon</span></li><li><b>30 000</b><span>Glace</span></li><li><b>60 000</b><span>Or</span></li></ul>
-<h4>Ce qui a changé après les premiers tests</h4><ul>
-<li class="plain"><span>Une vraie fin : trois touches au maximum, puis des pierres qui tombent sur le plateau. En simulation, une touche de plus aurait sauvé la partie dans 38 défaites sur 40.</span></li>
-<li class="plain"><span>Savoir où pousser : un anneau marque le premier domino des chaînes de 5 ou plus ; une première touche allume la chaîne et ses points, la seconde la fait tomber.</span></li></ul>
-<p class="note">Développement précoce : la mécanique tient, le visuel n'est pas encore à la hauteur.</p>` },
     { icon: 'overdisc', name: 'Overdisc', tag: ['Prototype', 'build'], desc: 'Découvrir de la musique comme on lit une carte : chaque artiste est un point relié à ses voisins, sur un graphe ou sur un globe.', meta: 'Prototype · JavaScript, d3, WebGL',
       body: `<p class="lead">La musique, comme une carte : nos écoutes deviennent un graphe où chaque artiste est un point, relié à ses voisins.</p>
 <div class="shot"><img src="assets/overdisc-wordmark.jpg" alt="Le logo d'Overdisc : un tourbillon spectral vert, violet et orange, à côté du nom « overdisc »." loading="lazy" width="1256" height="512"></div>
@@ -1440,6 +1411,36 @@ const DATA = {
 <div class="shot phone"><img src="assets/overdisc-mobile.jpg" alt="La carte Radiohead sur téléphone, avec une anecdote liée à Portishead et la radio en lecture." loading="lazy" width="585" height="1266"></div>
 <p>« Overdisc » est l'anagramme de <i>discover</i>, en clin d'œil à <i>Veridis Quo</i> de Daft Punk.</p>
 <p class="note">Un prototype qui tourne en local, sans version publique pour l'instant. Sans compte, on écoute des extraits de 30 s ; les connexions Apple Music et Spotify sont codées, mais pas encore testées de bout en bout, et le carnet affiche des données d'exemple. Conception, design et développement : moi, avec Claude Code.</p>` },
+    { icon: 'topple', name: 'Topple', tag: ['En développement', 'build'], desc: 'Un jeu mobile : poser des dominos, relier les flèches, puis tout faire tomber d\'une seule touche, pour la plus longue chaîne.', meta: 'Jeu mobile · développement précoce',
+      body: `<p class="lead">Pose des dominos, relie les flèches, puis fais tout tomber d'une seule touche. Le but : la plus longue chaîne.</p>
+<div class="shot phone"><img src="assets/topple-screen.jpg" alt="L'écran de jeu de Topple : le score, 3 250, un plateau en bois de 8 cases sur 8 avec des dominos posés, et les pièces à placer en bas." loading="lazy" width="436" height="824"></div>
+<p>Comme dans Block Blast, on reçoit trois pièces choisies pour bien s'emboîter dans le plateau, et on les attrape au doigt. Rien ne disparaît tout seul : c'est le joueur qui décide quand pousser. Les dominos dorés divisent la chaîne en trois, les dominos arc-en-ciel doublent les points de toute la chaîne qui les renverse. Une partie dure 5 à 8 minutes, et se perd souvent de justesse.</p>
+<h4>Six thèmes à débloquer pendant la partie</h4><ul>
+<li><b>Départ</b><span>Feutre</span></li><li><b>2 500</b><span>Bois</span></li><li><b>7 000</b><span>Marbre</span></li><li><b>15 000</b><span>Néon</span></li><li><b>30 000</b><span>Glace</span></li><li><b>60 000</b><span>Or</span></li></ul>
+<h4>Ce qui a changé après les premiers tests</h4><ul>
+<li class="plain"><span>Une vraie fin : trois touches au maximum, puis des pierres qui tombent sur le plateau. En simulation, une touche de plus aurait sauvé la partie dans 38 défaites sur 40.</span></li>
+<li class="plain"><span>Savoir où pousser : un anneau marque le premier domino des chaînes de 5 ou plus ; une première touche allume la chaîne et ses points, la seconde la fait tomber.</span></li></ul>
+<p class="note">Développement précoce : la mécanique tient, le visuel n'est pas encore à la hauteur.</p>` },
+    { icon: 'voiture', name: 'Voiture Idéale', tag: ['En construction', 'build'], desc: 'Trouver sa prochaine voiture en 10 questions, parmi les 328 modèles vendus neufs en France.', meta: 'Web · prototype en ligne',
+      body: `<p class="lead">Choisir sa voiture sans se tromper : dix questions simples, et tout le marché comparé.</p>
+<p>On part de votre vie, pas de la fiche technique : budget, passagers, trajets. L'outil passe ensuite les 328 modèles vendus neufs en France au même crible (consommation, places, gabarit, remorquage) et explique pourquoi une voiture vous va, ce qu'il faut surveiller, et pourquoi les autres ont été écartées.</p>
+<h4>Des données publiques, vérifiables</h4><ul>
+<li class="plain"><span>Agence européenne pour l'environnement : consommation, CO2, autonomie et puissance des voitures neuves immatriculées en France depuis 2010.</span></li>
+<li class="plain"><span>RDW, le registre néerlandais des véhicules : places, dimensions et poids tractable.</span></li>
+<li class="plain"><span>ADEME, et les prix catalogue des constructeurs, relevés un par un.</span></li></ul>
+<a class="shot" href="https://voiture-ideale.adonis-ravier.workers.dev/" target="_blank" rel="noopener"><img src="assets/voiture-ideale.jpg" alt="La page d'accueil de Voiture Idéale : « Trouvez votre prochaine citadine électrique », un curseur de budget et des voitures en vignettes." loading="lazy" width="1400" height="716"></a>
+<div class="links">${L('https://voiture-ideale.adonis-ravier.workers.dev/', 'Ouvrir le site ↗')}</div>
+<p class="note">Les réponses restent sur l'appareil, et aucun constructeur ne paie pour apparaître. En construction : les données sont encore celles d'un prototype.</p>` },
+    { icon: 'mirage', name: 'Mirage', tag: ['En préparation', 'soon'], desc: 'Ma future activité de conseil en sécurité de l\'IA : trouver la faille des RAG et des agents IA avant l\'attaquant. Lancement après ma première mission DeVinci Junior.', meta: 'En préparation · lancement prévu en 2027',
+      body: `<p class="lead">Trouvez la faille avant l'attaquant.</p>
+<p>L'activité de conseil que je prépare : l'audit de sécurité des RAG et des agents IA. Le client sait où ils cèdent, et quoi corriger. L'état de départ est mesuré et l'écart d'arrivée documenté, pour pouvoir le prouver à ses clients, ses auditeurs et ses investisseurs.</p>
+<div class="shot"><img src="assets/mirage-site.jpg" alt="Le site de Mirage : « Trouvez la faille avant l'attaquant. », et les trois audits avec leurs prix." loading="lazy" width="1400" height="789"></div>
+<h4>Les offres prévues (hors taxes, à partir de)</h4><ul>
+<li><b>1 200 €</b><span>Diagnostic flash, en 48 heures : vous savez où votre assistant cède.</span></li>
+<li><b>3 800 €</b><span>Audit et sécurisation RAG, en 4 à 6 jours : plus aucun client ne lit les documents d'un autre.</span></li>
+<li><b>3 800 €</b><span>Audit et sécurisation des agents IA, en 4 à 6 jours : votre agent ne fait que ce que vous avez prévu.</span></li>
+<li><b>600 €</b><span>Tests en continu, par mois : une faille fermée le reste, mise à jour après mise à jour.</span></li></ul>
+<p class="note">En préparation : le site et les offres sont prêts, le lancement suivra ma première mission avec DeVinci Junior.</p>` }
   ],
   exp: [
     { logo: 'assets/logos/leorunning.png', name: 'LeoRunning Club', role: 'Responsable communication, antenne nantaise', meta: 'Mai 2024 – mai 2025 · Nantes',
