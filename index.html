@@ -476,9 +476,10 @@ section>.label{font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:-.0
 /* un horizon au crépuscule, le même que sur LinkedIn : le texte dans le ciel, les liens sur la terre sombre */
 .contact{position:relative;margin-top:110px;padding-block:clamp(70px,9vw,110px) 70px;text-align:center;color:#fff;background:#1c1714 url(assets/horizon.jpg) 50% 38%/cover no-repeat}
 .contact .label{color:rgba(255,255,255,.72)}
-.contact h2{margin:0;font:inherit;font-size:clamp(52px,8vw,104px);font-weight:600;letter-spacing:-.045em;line-height:1;text-shadow:0 1px 20px rgba(10,30,70,.25)}
+.contact h2{margin:0;font:inherit;font-size:clamp(52px,8vw,104px);font-weight:400;letter-spacing:-.04em;line-height:1;text-align:center;text-shadow:0 1px 20px rgba(10,30,70,.25)}
 .contact p{margin:10px 0 0;color:rgba(255,255,255,.82)}
-.contact .lower{margin-top:clamp(150px,17vw,220px)}
+.contact .wrap{display:flex;flex-direction:column;align-items:center}
+.contact .lower{display:flex;flex-direction:column;align-items:center;margin-top:clamp(150px,17vw,220px)}
 .contact .mail{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .contact .mail button{background:#fff;color:var(--ink)}
 .contact .out{gap:10px 26px;font-size:15px}
@@ -487,7 +488,7 @@ section>.label{font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:-.0
 .contact .rootme{background:rgba(255,255,255,.1);color:rgba(255,255,255,.82);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
 .contact .rootme:hover{background:rgba(255,255,255,.16)}
 .contact .rootme b{background:#fff;color:var(--ink)}
-.mail{display:inline-flex;align-items:center;gap:6px;margin-top:24px;padding:5px 5px 5px 16px;border-radius:999px;background:var(--chip);font:400 13px/1 var(--mono);letter-spacing:0;max-width:100%}
+.mail{display:inline-flex;align-items:center;gap:6px;margin-top:24px;padding:5px 5px 5px 16px;border-radius:999px;background:var(--chip);font:400 15px/1.35 var(--sans);letter-spacing:-.01em;max-width:100%}
 .mail code{font:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;user-select:all;min-width:0}
 .mail button{height:32px;padding:0 14px;border-radius:999px;background:var(--ink);color:#fff;font:400 13px/1 var(--sans);flex:none}
 .out{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-size:14px}
