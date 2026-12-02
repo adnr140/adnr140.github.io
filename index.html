@@ -466,7 +466,7 @@ section>.label{font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:-.0
 .skills{padding-block:96px 20px}
 .skills .label{display:flex;justify-content:center}
 .sk{margin:28px 0 0;border-top:1px solid var(--line);font-size:14px}
-.sk div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.sk div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
 .sk dt{color:var(--mute)}
 .sk dd{margin:0}
 .sk a{text-decoration:none;border-bottom:1px solid #d3d3cf}
@@ -621,11 +621,15 @@ footer button:hover{color:#fff}
   <section class="skills narrow" id="competences">
     <div class="label">Compétences</div>
     <dl class="sk">
-      <div><dt>Sécurité de l'IA</dt><dd>OWASP Top 10 LLM, Garak, PyRIT, AgentDojo, Ollama</dd></div>
-      <div><dt>Sécurité applicative</dt><dd>DAST, OWASP ZAP, intégration continue</dd></div>
-      <div><dt>Conformité</dt><dd>RGPD, AI Act</dd></div>
-      <div><dt>Développement</dt><dd>Python, C#, C++, SQL, Claude Code</dd></div>
-      <div><dt>Données</dt><dd>Statistiques, Monte Carlo, Power BI, Excel</dd></div>
+      <div><dt>Sécurité de l'IA</dt><dd>OWASP Top 10 LLM, prompt injection, red teaming de LLM et d'agents, guardrails · Garak, PyRIT, AgentDojo, Ollama</dd></div>
+      <div><dt>Data science et machine learning</dt><dd>Python (pandas, scikit-learn), classification (SVM, forêts aléatoires, gradient boosting), AutoML, autoencodeurs, réseaux de neurones · évaluation de modèles : rappel, faux positifs, jeu hold-out, bootstrap</dd></div>
+      <div><dt>NLP et vision</dt><dd>NER (spaCy, GLiNER, Hugging Face), TF-IDF, OCR (EasyOCR) · vision par ordinateur avec OpenCV</dd></div>
+      <div><dt>Sécurité applicative</dt><dd>DAST (OWASP ZAP), DevSecOps et CI/CD, pseudonymisation des données personnelles (PII)</dd></div>
+      <div><dt>Conseil et gouvernance</dt><dd>Analyse de risques, réponse à incident (CERT), souveraineté et dépendance numériques, conseil stratégique</dd></div>
+      <div><dt>Conformité</dt><dd>RGPD, AI Act · audit de conformité : trajet des données, hébergement en France de bout en bout, API souveraines</dd></div>
+      <div><dt>Cloud et systèmes</dt><dd>Google Cloud, optimisation et ordonnancement cloud, Docker, Linux, MQTT/TLS, IoT (ESP32)</dd></div>
+      <div><dt>Développement</dt><dd>Python, Go, C#, C++, SQL, Claude Code</dd></div>
+      <div><dt>Données et décision</dt><dd>Statistiques, Monte Carlo, Power BI, Excel</dd></div>
       <div><dt>Langues</dt><dd>Anglais B2+ (TOEFL ITP 607/677), français natif (Certification Voltaire)</dd></div>
     </dl>
     <a class="cue" href="#dehors"><span>En dehors des cours</span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10m-4-4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
@@ -1474,11 +1478,20 @@ const DATA = {
   ],
   edu: [
     { logo: 'assets/logos/esilv.png', name: 'ESILV', role: 'Diplôme d\'ingénieur, cybersécurité GRC et souveraineté numérique', meta: '2023 – 2028 (prévu) · Paris',
-      desc: 'Cybersecurity Landscape, Digital Infrastructures & Corporate Security, Operating Systems, Machine Learning, Cloud Optimization & Network.',
-      body: `<p class="lead">École supérieure d'ingénieurs Léonard de Vinci, majeure cybersécurité GRC et souveraineté numérique.</p><p>Cours : Cybersecurity Landscape, Digital Infrastructures & Corporate Security, Operating Systems, Machine Learning, Cloud Optimization & Network.</p>` },
+      desc: 'Mineure Souveraineté numérique et Défense. Machine learning, cloud, Linux, réponse à incident, préparation au CISSP.',
+      body: `<p class="lead">École supérieure d'ingénieurs Léonard de Vinci, majeure cybersécurité GRC et souveraineté numérique, mineure Souveraineté numérique et Défense.</p>
+<h4>La mineure</h4><p>Conseil stratégique, réponse à incident (CERT), conseil en souveraineté numérique, analyse de risques.</p>
+<h4>Les cours</h4><ul>
+<li><b>Cybersecurity Landscape</b><span>Le panorama de la cybersécurité, en préparation au CISSP.</span></li>
+<li><b>Digital Infrastructures</b><span>Conseil en souveraineté et en dépendance numériques.</span></li>
+<li><b>Corporate Security</b><span>Conseil en réponse à incident pour les entreprises.</span></li>
+<li><b>Operating Systems</b><span>Linux.</span></li>
+<li><b>Machine Learning</b><span>Les modèles, et leur évaluation.</span></li>
+<li><b>Cloud Optimization</b><span>Le cours de mon projet d'ordonnancement multi-VM sur Google Cloud.</span></li>
+<li><b>Network</b><span>Les réseaux.</span></li></ul>` },
     { logo: 'assets/logos/kasetsart.png', name: 'Kasetsart University', role: 'Programme d\'échange', meta: 'Août – déc. 2025 · Bangkok',
       desc: 'Computer Vision, Machine Learning, IA et réseaux de neurones. Moyenne du semestre : 3,3 / 4.',
-      body: `<p class="lead">Un semestre d'échange à Bangkok.</p><p>Computer Vision, Machine Learning, IA et réseaux de neurones, avec 3,3 / 4 de moyenne. C'est là que mes lectures sur l'alignement des IA et les systèmes agentiques m'ont tourné vers la sécurité de l'IA.</p>` }
+      body: `<p class="lead">Un semestre d'échange à Bangkok.</p><p>Computer Vision (OpenCV), Machine Learning, IA et réseaux de neurones, avec 3,3 / 4 de moyenne. C'est là que mes lectures sur l'alignement des IA et les systèmes agentiques m'ont tourné vers la sécurité de l'IA.</p>` }
   ]
 };
 
